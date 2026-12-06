@@ -1,0 +1,19 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "REAN SDK",
+  "Description": "Game Instance subsystem and Blueprint/C++ client for REAN services.",
+  "Category": "Online",
+  "CreatedBy": "REAN",
+  "CanContainContent": false,
+  "IsBetaVersion": true,
+  "EngineVersion": "5.8.0",
+  "Modules": [
+    {
+      "Name": "ReanSDK",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
