@@ -6,6 +6,7 @@
 #include "Interfaces/IHttpResponse.h"
 #include "Json.h"
 #include "JsonUtilities.h"
+#include "GenericPlatform/GenericPlatformHttp.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
@@ -256,7 +257,17 @@ void UReanSubsystem::SetActivity(const FReanActivity& Activity)
 void UReanSubsystem::SendActivityHeartbeat()
 {
     if (!IsSignedIn()) return;
-    FString Body; TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&Body); FJsonSerializer::Serialize(ActiveActivity, Writer);
+    TSharedPtr<FJsonObject> Activity = MakeShared<FJsonObject>();
+    Activity->SetStringField(TEXT("details"), ActiveActivity.Details);
+    Activity->SetStringField(TEXT("state"), ActiveActivity.State);
+    Activity->SetStringField(TEXT("party_id"), ActiveActivity.PartyId);
+    Activity->SetNumberField(TEXT("party_size"), ActiveActivity.PartySize);
+    Activity->SetNumberField(TEXT("party_max"), ActiveActivity.PartyMax);
+    Activity->SetBoolField(TEXT("joinable"), ActiveActivity.bJoinable);
+    Activity->SetNumberField(TEXT("started_at"), ActiveActivity.StartedAt);
+    FString Body;
+    TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&Body);
+    FJsonSerializer::Serialize(Activity.ToSharedRef(), Writer);
     Request(TEXT("PUT"), TEXT("/v1/presence"), Body, true, [](bool, const FString&, const FString&) {});
 }
 

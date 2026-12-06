@@ -5,9 +5,6 @@
 #include "ReanTypes.h"
 #include "ReanSubsystem.generated.h"
 
-class FHttpRequestPtr;
-class FHttpResponsePtr;
-
 UCLASS(BlueprintType)
 class REANSDK_API UReanSubsystem : public UGameInstanceSubsystem
 {
